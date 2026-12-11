@@ -85,11 +85,6 @@ export default function ManageMountains() {
       >
         <form id="mountain-form" onSubmit={save} className="space-y-3">
           <div>
-            <label className="label-field">Nama</label>
-            <input className="input-field" required value={modal.data.name}
-              onChange={(e) => setModal({ ...modal, data: { ...modal.data, name: e.target.value } })} />
-          </div>
-          <div>
             <label className="label-field">Lokasi</label>
             <input className="input-field" required value={modal.data.location}
               onChange={(e) => setModal({ ...modal, data: { ...modal.data, location: e.target.value } })} />

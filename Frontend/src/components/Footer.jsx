@@ -3,6 +3,25 @@ import {
   MapPin, Phone, Mail, Instagram, Youtube, Music2, MessageCircle, Globe
 } from 'lucide-react';
 import logoImg from '../assets/images/logo.jpg'; // Sesuaikan path logo kamu
+import bcaLogo from '../assets/images/payments/bca.png';
+import mandiriLogo from '../assets/images/payments/mandiri.png';
+import bniLogo from '../assets/images/payments/bni.png';
+import briLogo from '../assets/images/payments/bri.png';
+import ovoLogo from '../assets/images/payments/ovo.jpg';
+import gopayLogo from '../assets/images/payments/gopay.png';
+import danaLogo from '../assets/images/payments/dana.webp';
+import linkajaLogo from '../assets/images/payments/linkaja.png';
+
+const footerPaymentLogos = [
+  { name: 'BCA', logo: bcaLogo },
+  { name: 'Mandiri', logo: mandiriLogo },
+  { name: 'BNI', logo: bniLogo },
+  { name: 'BRI', logo: briLogo },
+  { name: 'OVO', logo: ovoLogo },
+  { name: 'GoPay', logo: gopayLogo },
+  { name: 'DANA', logo: danaLogo },
+  { name: 'LinkAja', logo: linkajaLogo },
+];
 
 export default function Footer() {
   return (
@@ -86,9 +105,17 @@ export default function Footer() {
             <h4 className="font-bold text-2xl text-white mb-6">Metode Pembayaran</h4>
             <p className="text-base text-gray-300 mb-4">Metode pembayaran yang tersedia:</p>
             <div className="flex flex-wrap gap-3">
-              {['BCA', 'Mandiri', 'BNI', 'BRI', 'OVO', 'Gopay', 'Dana', 'LinkAja'].map((bank) => (
-                <div key={bank} className="bg-white px-4 py-2 rounded-lg text-sm font-bold text-gray-800 flex items-center justify-center min-w-[80px] shadow-sm hover:shadow-md transition-shadow cursor-pointer">
-                  {bank}
+              {footerPaymentLogos.map((item) => (
+                <div
+                  key={item.name}
+                  title={item.name}
+                  className="bg-white px-3 py-2 rounded-lg h-11 w-[84px] flex items-center justify-center shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <img
+                    src={item.logo}
+                    alt={item.name}
+                    className="max-h-full max-w-full object-contain"
+                  />
                 </div>
               ))}
             </div>

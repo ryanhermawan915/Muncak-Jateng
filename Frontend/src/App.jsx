@@ -7,6 +7,10 @@ import AdminLayout from './layouts/AdminLayout';
 import Landing from './pages/public/Landing';
 import Mountains from './pages/public/Mountains';
 import MountainDetail from './pages/public/MountainDetail';
+import Articles from './pages/public/Articles';
+import ArticleDetail from './pages/public/ArticleDetail';
+import QuotaCalendar from './pages/public/QuotaCalendar';
+import WeatherInfo from './pages/public/WeatherInfo';
 import Booking from './pages/public/Booking';
 import Login from './pages/public/Login';
 import Register from './pages/public/Register';
@@ -30,6 +34,10 @@ export default function App() {
             <Route path="/" element={<Landing />} />
             <Route path="/gunung" element={<Mountains />} />
             <Route path="/gunung/:id" element={<MountainDetail />} />
+            <Route path="/artikel" element={<Articles />} />
+            <Route path="/artikel/:slug" element={<ArticleDetail />} />
+            <Route path="/kuota" element={<QuotaCalendar />} />
+            <Route path="/cuaca" element={<WeatherInfo />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/pesan/:mountainId/:trailId"

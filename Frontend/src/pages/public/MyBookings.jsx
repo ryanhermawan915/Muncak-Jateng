@@ -53,6 +53,13 @@ export default function MyBookings() {
               <p className="text-sm text-gray-500">
                 {formatDate(b.date)} • {b.hikers} pendaki • {formatRupiah(b.totalPrice)}
               </p>
+              <p className="text-xs text-gray-500 mt-1">
+                Asuransi Kecelakaan Alam:{' '}
+                {b.useInsurance
+                  ? `Aktif (+${formatRupiah(b.insuranceFee || 0)})`
+                  : 'Tidak menggunakan asuransi'}
+                {b.paymentMethod ? ` • Pembayaran: ${b.paymentMethod}` : ''}
+              </p>
             </div>
             <div className="flex items-center gap-2">
               <span className={`text-xs px-2 py-1 rounded font-semibold ${

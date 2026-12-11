@@ -2,9 +2,11 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight, Ticket, Map, Cloud, AlertTriangle, ShieldCheck, Users,
   Car, Package, Mountain as MountainIcon, Calendar, Tent, Utensils,
-  Bot, Sparkles, Leaf, BookOpen, Trash2, HeartPulse, ClipboardList, Droplets
+  Bot, Sparkles, Leaf, BookOpen, Trash2, HeartPulse, ClipboardList, Droplets,
+  Clock, CalendarDays, Compass
 } from 'lucide-react';
 import { mountains } from '../../data/dummyData';
+import { articles } from '../../data/articlesData';
 import MountainCard from '../../components/MountainCard';
 import bannerImg from '../../assets/images/banner.jpg';
 
@@ -31,34 +33,9 @@ const rules = [
   { icon: Trash2, title: 'Bawa Sampah Turun', desc: 'Bawa kembali seluruh sampahmu turun dari gunung.' },
 ];
 
-const articles = [
-  {
-    title: 'Panduan Persiapan Pendakian untuk Pemula: Dasar dan Keamanan',
-    date: '28 Oktober 2025',
-    excerpt:
-      'Naik gunung pertama kali bukan soal berani, tapi soal siap. Ini tujuh tahap persiapan yang paling sering dilewatkan pendaki baru.',
-  },
-  {
-    title: '5 Gunung di Jawa Tengah yang Cocok untuk Pendaki Pemula',
-    date: '21 Oktober 2025',
-    excerpt:
-      'Lima jalur di Jawa Tengah ini punya tanjakan bersahabat, akses mudah, dan pemandangan yang tetap layak diperjuangkan.',
-  },
-  {
-    title: 'Daftar Perlengkapan Wajib untuk Pendakian Musim Hujan',
-    date: '14 Oktober 2025',
-    excerpt:
-      'Musim hujan bukan alasan untuk batal mendaki, asalkan perlengkapanmu benar. Ini daftar yang wajib masuk carrier.',
-  },
-  {
-    title: 'Mendaki Tanpa Jejak: Prinsip Leave No Trace di Gunung',
-    date: '7 Oktober 2025',
-    excerpt:
-      'Gunung yang bersih bukan kebetulan, tapi hasil keputusan kecil ribuan pendaki. Ini tujuh prinsip yang bisa kamu mulai besok.',
-  },
-];
-
 export default function Landing() {
+  const featuredArticle = articles.find((a) => a.featured) || articles[0];
+  const otherArticles = articles.filter((a) => a.id !== featuredArticle.id).slice(0, 8);
   return (
     <div>
       {/* ===== HERO (FULL SCREEN) ===== */}
@@ -154,9 +131,153 @@ export default function Landing() {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {mountains.slice(0, 6).map((m) => (
+          {mountains.slice(0, 9).map((m) => (
             <MountainCard key={m.id} mountain={m} />
           ))}
+        </div>
+      </section>
+
+      {/* ===== ARTIKEL & PANDUAN PENDAKIAN ===== */}
+      <section className="bg-gradient-to-b from-primary-50/70 via-white to-gray-50 py-20 border-y border-primary-100/70">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-100 text-primary-800 text-xs font-bold uppercase tracking-wider mb-3">
+                <BookOpen size={14} /> Jurnal & Panduan
+              </div>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900">
+                Artikel Pendakian Pilihan
+              </h2>
+              <p className="text-gray-600 mt-2 text-lg max-w-2xl">
+                Kisah perjalanan, tips keselamatan, dan panduan jalur terbaik sebelum melangkah menuju puncak Jawa Tengah.
+              </p>
+            </div>
+            <Link
+              to="/artikel"
+              className="inline-flex items-center gap-2 text-primary-700 font-bold hover:text-primary-800 hover:gap-3 transition-all self-start md:self-auto"
+            >
+              Lihat Semua Artikel <ArrowRight size={18} />
+            </Link>
+          </div>
+
+          {/* Featured Article Spotlight */}
+          <Link
+            to={`/artikel/${featuredArticle.slug}`}
+            className="group block bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl border border-gray-100 transition-all duration-300 mb-10"
+          >
+            <div className="grid lg:grid-cols-12 items-stretch">
+              <div className="lg:col-span-7 relative min-h-[280px] sm:min-h-[360px] lg:min-h-[430px] overflow-hidden">
+                <img
+                  src={featuredArticle.image}
+                  alt={featuredArticle.title}
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+
+                <div className="absolute top-5 left-5 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 bg-amber-400 text-gray-950 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-md">
+                    <Sparkles size={13} /> Artikel Utama
+                  </span>
+                  <span className="bg-white/90 backdrop-blur-sm text-primary-800 text-xs font-bold px-3.5 py-1.5 rounded-full shadow">
+                    {featuredArticle.category}
+                  </span>
+                </div>
+
+                <div className="absolute bottom-5 left-5 right-5 text-white">
+                  <div className="inline-flex items-center gap-2 bg-black/45 backdrop-blur-md border border-white/20 text-xs sm:text-sm px-3.5 py-1.5 rounded-full">
+                    <Compass size={14} className="text-amber-300 flex-shrink-0" />
+                    <span className="truncate">{featuredArticle.relatedMountainName}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-white">
+                <div>
+                  <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-gray-500 mb-4">
+                    <span className="inline-flex items-center gap-1.5">
+                      <CalendarDays size={15} className="text-primary-600" />
+                      {featuredArticle.date}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock size={15} className="text-primary-600" />
+                      {featuredArticle.readTime}
+                    </span>
+                  </div>
+
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-snug group-hover:text-primary-700 transition-colors">
+                    {featuredArticle.title}
+                  </h3>
+
+                  <p className="mt-4 text-gray-600 leading-relaxed text-base">
+                    {featuredArticle.excerpt}
+                  </p>
+
+                  <div className="mt-5 space-y-2 border-l-2 border-primary-500 pl-4">
+                    {featuredArticle.highlights.slice(0, 2).map((item, idx) => (
+                      <p key={idx} className="text-sm text-gray-600 leading-snug">
+                        • {item}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-8 pt-5 border-t border-gray-100 flex items-center justify-between gap-4">
+                  <div>
+                    <p className="text-sm font-bold text-gray-800">{featuredArticle.author.name}</p>
+                    <p className="text-xs text-gray-500">{featuredArticle.author.role}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-2 bg-primary-600 group-hover:bg-primary-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl transition-colors shadow-sm whitespace-nowrap">
+                    Baca Artikel <ArrowRight size={16} />
+                  </span>
+                </div>
+              </div>
+            </div>
+          </Link>
+
+          {/* Grid Artikel Lainnya */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {otherArticles.map((article) => (
+              <Link
+                key={article.id}
+                to={`/artikel/${article.slug}`}
+                className="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+              >
+                <div className="relative h-44 overflow-hidden">
+                  <img
+                    src={article.image}
+                    alt={article.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-primary-800 text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">
+                    {article.category}
+                  </span>
+                </div>
+
+                <div className="p-5 flex flex-col flex-1">
+                  <div className="flex items-center gap-3 text-xs text-gray-500 mb-2.5">
+                    <span>{article.date}</span>
+                    <span>•</span>
+                    <span className="inline-flex items-center gap-1">
+                      <Clock size={12} /> {article.readTime}
+                    </span>
+                  </div>
+
+                  <h3 className="font-bold text-gray-900 text-base leading-snug group-hover:text-primary-700 transition-colors line-clamp-2">
+                    {article.title}
+                  </h3>
+
+                  <p className="mt-2.5 text-sm text-gray-600 leading-relaxed line-clamp-3 flex-1">
+                    {article.excerpt}
+                  </p>
+
+                  <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-primary-700 font-bold text-sm">
+                    <span>Baca Selengkapnya</span>
+                    <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
