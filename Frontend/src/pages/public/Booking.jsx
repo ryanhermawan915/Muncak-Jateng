@@ -4,7 +4,7 @@ import {
   ArrowLeft, AlertCircle, Tent, Sun, ShieldCheck, FileText,
   CheckCircle2, AlertTriangle, CalendarDays, Mail, Phone, Users,
   ChevronLeft, ChevronRight, ChevronDown, CreditCard, Wallet, QrCode,
-  Building2, Copy, Check
+  Building2, Copy, Check, Printer
 } from 'lucide-react';
 import { mountains, trails, schedules as initSchedules } from '../../data/dummyData';
 import { getStorage, setStorage } from '../../utils/storage';
@@ -78,6 +78,7 @@ export default function Booking() {
   const [errors, setErrors] = useState({});
   const [step, setStep] = useState('form'); // 'form' | 'payment' | 'success'
   const [paymentCode, setPaymentCode] = useState('');
+  const [createdBookingId, setCreatedBookingId] = useState('');
   const [copiedCode, setCopiedCode] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [calendarMonth, setCalendarMonth] = useState(() => {
@@ -213,9 +214,10 @@ export default function Booking() {
     }
     setStorage('schedules', allSchedules);
 
+    const newBookingId = 'b' + Date.now();
     const allBookings = getStorage('bookings', []);
     allBookings.unshift({
-      id: 'b' + Date.now(),
+      id: newBookingId,
       userId: user.id,
       userName: user.name,
       email: form.email.trim(),
@@ -235,6 +237,7 @@ export default function Booking() {
       createdAt: new Date().toISOString(),
     });
     setStorage('bookings', allBookings);
+    setCreatedBookingId(newBookingId);
 
     setStep('success');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -402,8 +405,16 @@ export default function Booking() {
                 : 'Tidak menggunakan asuransi'}
             </strong>
           </p>
-          <div className="mt-6 flex gap-2 justify-center">
-            <Link to="/riwayat" className="btn-primary">Lihat Riwayat</Link>
+          <div className="mt-6 flex flex-wrap gap-2 justify-center">
+            {createdBookingId && (
+              <Link
+                to={`/tiket/${createdBookingId}`}
+                className="btn-primary inline-flex items-center gap-2"
+              >
+                <Printer size={16} /> Cetak Bukti Tiket
+              </Link>
+            )}
+            <Link to="/riwayat" className="btn-secondary">Lihat Riwayat</Link>
             <Link to="/gunung" className="btn-secondary">Pesan Lagi</Link>
           </div>
         </div>

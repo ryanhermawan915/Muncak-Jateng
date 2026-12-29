@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Printer } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { getStorage } from '../../utils/storage';
 import { formatDate, formatRupiah } from '../../utils/format';
@@ -61,17 +62,25 @@ export default function MyBookings() {
                 {b.paymentMethod ? ` • Pembayaran: ${b.paymentMethod}` : ''}
               </p>
             </div>
-            <div className="flex items-center gap-2">
-              <span className={`text-xs px-2 py-1 rounded font-semibold ${
+            <div className="flex flex-wrap items-center gap-2">
+              <span className={`text-xs px-2.5 py-1 rounded font-semibold ${
                 b.status === 'confirmed' ? 'bg-primary-50 text-primary-700' :
                 b.status === 'cancelled' ? 'bg-red-50 text-red-700' : 'bg-yellow-50 text-yellow-700'
               }`}>
                 {b.status === 'confirmed' ? 'Dikonfirmasi' : b.status === 'cancelled' ? 'Dibatalkan' : b.status}
               </span>
               {b.status === 'confirmed' && (
-                <button onClick={() => setCancelTarget(b)} className="btn-danger text-sm">
-                  Batalkan
-                </button>
+                <>
+                  <Link
+                    to={`/tiket/${b.id}`}
+                    className="btn-primary text-sm inline-flex items-center gap-1.5"
+                  >
+                    <Printer size={15} /> Cetak Bukti
+                  </Link>
+                  <button onClick={() => setCancelTarget(b)} className="btn-danger text-sm cursor-pointer">
+                    Batalkan
+                  </button>
+                </>
               )}
             </div>
           </div>

@@ -15,6 +15,7 @@ import Booking from './pages/public/Booking';
 import Login from './pages/public/Login';
 import Register from './pages/public/Register';
 import MyBookings from './pages/public/MyBookings';
+import TicketPrint from './pages/public/TicketPrint';
 import Profile from './pages/public/Profile';
 
 import Dashboard from './pages/admin/Dashboard';
@@ -44,6 +45,8 @@ export default function App() {
               element={<ProtectedRoute><Booking /></ProtectedRoute>} />
             <Route path="/riwayat"
               element={<ProtectedRoute><MyBookings /></ProtectedRoute>} />
+            <Route path="/tiket/:bookingId"
+              element={<ProtectedRoute><TicketPrint /></ProtectedRoute>} />
             <Route path="/profil"
               element={<ProtectedRoute><Profile /></ProtectedRoute>} />
           </Route>
