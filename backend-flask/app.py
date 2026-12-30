@@ -1,4 +1,5 @@
 from routes.mountain_routes import mountain_bp
+from routes.trail_routes import trail_bp
 from flask import Flask, jsonify
 from flask_cors import CORS
 from database import get_db_connection
@@ -8,6 +9,7 @@ app = Flask(__name__)
 CORS(app)
 
 app.register_blueprint(mountain_bp)
+app.register_blueprint(trail_bp)
 
 @app.route("/")
 def home():
