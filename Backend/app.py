@@ -1,15 +1,22 @@
-from routes.mountain_routes import mountain_bp
-from routes.trail_routes import trail_bp
 from flask import Flask, jsonify
 from flask_cors import CORS
+
 from database import get_db_connection
+
+from routes.mountain_routes import mountain_bp
+from routes.trail_routes import trail_bp
+from routes.schedule_routes import schedule_bp
+
 
 app = Flask(__name__)
 
 CORS(app)
 
+# Registrasi Blueprint
 app.register_blueprint(mountain_bp)
 app.register_blueprint(trail_bp)
+app.register_blueprint(schedule_bp)
+
 
 @app.route("/")
 def home():
