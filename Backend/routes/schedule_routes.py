@@ -1,3 +1,4 @@
+
 from flask import Blueprint, jsonify, request
 
 from services.schedule_service import (
@@ -10,6 +11,8 @@ from services.schedule_service import (
     delete_schedule
 )
 
+from utils.auth_utils import admin_required
+
 
 schedule_bp = Blueprint("schedules", __name__)
 
@@ -21,7 +24,7 @@ def handle_schedule_error(error):
     }), error.status_code
 
 
-# GET: Menampilkan seluruh jadwal pendakian
+# GET: Menampilkan seluruh jadwal pendakian (Publik)
 @schedule_bp.route("/api/schedules", methods=["GET"])
 def get_schedules():
     try:
@@ -36,7 +39,7 @@ def get_schedules():
         return handle_schedule_error(error)
 
 
-# GET: Menampilkan detail jadwal berdasarkan ID
+# GET: Menampilkan detail jadwal berdasarkan ID (Publik)
 @schedule_bp.route("/api/schedules/<int:schedule_id>", methods=["GET"])
 def get_schedule(schedule_id):
     try:
@@ -51,7 +54,7 @@ def get_schedule(schedule_id):
         return handle_schedule_error(error)
 
 
-# GET: Menampilkan jadwal berdasarkan ID jalur
+# GET: Menampilkan jadwal berdasarkan ID jalur (Publik)
 @schedule_bp.route(
     "/api/schedules/trail/<int:trail_id>",
     methods=["GET"]
@@ -69,8 +72,9 @@ def get_schedules_by_trail_route(trail_id):
         return handle_schedule_error(error)
 
 
-# POST: Menambahkan jadwal pendakian
+# POST: Menambahkan jadwal pendakian (Khusus Admin)
 @schedule_bp.route("/api/schedules", methods=["POST"])
+@admin_required
 def add_schedule():
     data = request.get_json(silent=True)
 
@@ -93,11 +97,12 @@ def add_schedule():
         return handle_schedule_error(error)
 
 
-# PUT: Memperbarui jadwal pendakian
+# PUT: Memperbarui jadwal pendakian (Khusus Admin)
 @schedule_bp.route(
     "/api/schedules/<int:schedule_id>",
     methods=["PUT"]
 )
+@admin_required
 def edit_schedule(schedule_id):
     data = request.get_json(silent=True)
 
@@ -120,11 +125,12 @@ def edit_schedule(schedule_id):
         return handle_schedule_error(error)
 
 
-# DELETE: Menghapus jadwal pendakian
+# DELETE: Menghapus jadwal pendakian (Khusus Admin)
 @schedule_bp.route(
     "/api/schedules/<int:schedule_id>",
     methods=["DELETE"]
 )
+@admin_required
 def remove_schedule(schedule_id):
     try:
         delete_schedule(schedule_id)
